@@ -138,6 +138,50 @@
 
 					<?php endif; ?>
 
+					<!-- TELÉFONO / WHATSAPP -->
+
+					<?php if (!empty($ticket['telefono'])): ?>
+
+						<div class="mb-3">
+
+							<b>
+								Teléfono del Reportante:
+							</b>
+							<?php echo htmlspecialchars($ticket['telefono']); ?>
+
+							<?php
+
+							// Limpiar caracteres que no sean números
+							$telefonoWhatsapp = preg_replace(
+								'/[^0-9]/',
+								'',
+								$ticket['telefono']
+							);
+
+							// Agregar código de país México si tiene 10 dígitos
+							if (strlen($telefonoWhatsapp) == 10) {
+								$telefonoWhatsapp = '52' . $telefonoWhatsapp;
+							}
+
+							?>
+
+							<div>
+								<a
+									href="https://wa.me/<?php echo $telefonoWhatsapp; ?>"
+									target="_blank"
+									class="btn btn-success btn-sm mt-2">
+
+									<i class="fab fa-whatsapp"></i>
+
+									Enviar WhatsApp
+
+								</a>
+							</div>
+
+						</div>
+
+					<?php endif; ?>
+
 				</div>
 			</div>
 		</div>
@@ -683,21 +727,16 @@
 		Validar evidencia fotográfica
 		*/
 
-		const inputImagen =
-			document.getElementById("imagen");
+		const inputImagen = document.getElementById("imagen");
 
 
-		if (
-			!inputImagen.files ||
-			inputImagen.files.length === 0
-		) {
+		if (!inputImagen.files ||inputImagen.files.length === 0) {
 
 			alert(
 				"Debe seleccionar una evidencia fotográfica."
 			);
 
 			return;
-
 		}
 
 
@@ -807,68 +846,68 @@
 				// 		);
 
 
-						/*
-						Abrir PDF en nueva pestaña
-						*/
+				/*
+				Abrir PDF en nueva pestaña
+				*/
 
-						// window.open(
-						// 	"/pdf_ticket/" +
-						// 	$("#ticket_id").val(),
-						// 	"_blank"
-						// );
-
-
-						/*
-						Recargar página
-						*/
-
-						location.reload();
-
-			// 		} else {
-
-			// 			alert(
-			// 				data.mensaje ||
-			// 				"No fue posible cerrar el ticket."
-			// 			);
-
-			// 			boton
-			// 				.prop("disabled", false)
-			// 				.text("Firmar y Cerrar Ticket");
-
-			// 		}
-
-			// 	} catch (error) {
-
-			// 		console.error(response);
-
-			// 		alert(
-			// 			"Ocurrió un error al procesar la respuesta."
-			// 		);
-
-			// 		boton
-			// 			.prop("disabled", false)
-			// 			.text("Firmar y Cerrar Ticket");
-
-			// 	}
-
-			// },
+				// window.open(
+				// 	"/pdf_ticket/" +
+				// 	$("#ticket_id").val(),
+				// 	"_blank"
+				// );
 
 
-			// error: function(xhr) {
+				/*
+				Recargar página
+				*/
 
-			// 	console.error(
-			// 		xhr.responseText
-			// 	);
+				location.reload();
+
+				// 		} else {
+
+				// 			alert(
+				// 				data.mensaje ||
+				// 				"No fue posible cerrar el ticket."
+				// 			);
+
+				// 			boton
+				// 				.prop("disabled", false)
+				// 				.text("Firmar y Cerrar Ticket");
+
+				// 		}
+
+				// 	} catch (error) {
+
+				// 		console.error(response);
+
+				// 		alert(
+				// 			"Ocurrió un error al procesar la respuesta."
+				// 		);
+
+				// 		boton
+				// 			.prop("disabled", false)
+				// 			.text("Firmar y Cerrar Ticket");
+
+				// 	}
+
+				// },
 
 
-			// 	alert(
-			// 		"Error al guardar el ticket."
-			// 	);
+				// error: function(xhr) {
+
+				// 	console.error(
+				// 		xhr.responseText
+				// 	);
 
 
-			// 	boton
-			// 		.prop("disabled", false)
-			// 		.text("Firmar y Cerrar Ticket");
+				// 	alert(
+				// 		"Error al guardar el ticket."
+				// 	);
+
+
+				// 	boton
+				// 		.prop("disabled", false)
+				// 		.text("Firmar y Cerrar Ticket");
 
 			}
 

@@ -20,7 +20,7 @@
                     <div class="alert alert-info ticket-publico-ayuda">
                         <strong>¿Necesitas ayuda?</strong><br>
                         Completa el siguiente formulario para reportar
-                        tu solicitud. Al finalizar recibirás un folio 
+                        tu solicitud. Al finalizar recibirás un folio
                         para consultar el estado de tu ticket.
                     </div>
 
@@ -193,6 +193,19 @@
 
     </div>
 
+    <div id="loadingTicket" style="display:none;">
+        <div class="loading-ticket-contenido">
+            <span class="glyphicon glyphicon-refresh spinning"></span>
+
+            <h4>Registrando ticket...</h4>
+
+            <p>
+                Por favor espera un momento.<br>
+                No cierres esta ventana ni vuelvas a presionar el botón.
+            </p>
+        </div>
+    </div>
+
     <?php include './app/views/layouts/firma.php'; ?>
 
 </div>
@@ -229,4 +242,85 @@
     .ticket-publico-ayuda {
         margin-bottom: 15px;
     }
+
+    #loadingTicket {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.90);
+        z-index: 99999;
+    }
+
+    .loading-ticket-contenido {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .loading-ticket-contenido h4 {
+        margin-top: 20px;
+        font-weight: 600;
+    }
+
+    .loading-ticket-contenido p {
+        color: #777;
+        line-height: 1.6;
+    }
+
+    .spinning {
+        display: inline-block;
+        animation: girar 1s linear infinite;
+    }
+
+    .loading-ticket-contenido .spinning {
+        font-size: 35px;
+    }
+
+    @keyframes girar {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
 </style>
+
+<script>
+    $(document).ready(function() {
+
+        $('#ticketPublicoForm').on('submit', function(e) {
+
+            var $form = $(this);
+            var $boton = $form.find('button[type="submit"]');
+
+            // Evitar doble envío
+            if ($form.data('enviando')) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Marcar como enviado
+            $form.data('enviando', true);
+
+            // Cambiar botón
+            $boton
+                .prop('disabled', true)
+                .html(
+                    '<span class="glyphicon glyphicon-refresh spinning"></span> ' +
+                    'Registrando ticket...'
+                );
+
+            // Mostrar pantalla de carga
+            $('#loadingTicket').fadeIn(200);
+        });
+
+    });
+</script>
