@@ -141,7 +141,7 @@
 
         <?php if (!empty($ultimoSeguimiento["imagen"])) : ?>
             <div style="width: 50%; float:left;">
-                <img src="<?php echo $ultimoSeguimiento["imagen"]; ?>" style="height:120px;border:1px solid #ccc;transform: rotate(90deg);">
+                <img src="<?php echo $ultimoSeguimiento["imagen"]; ?>" style="height:120px;border:1px solid #ccc;">
             </div>
         <?php endif; ?>
 

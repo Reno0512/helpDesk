@@ -20,7 +20,7 @@
             <th>Área</th>
             <th>Prioridad</th>
             <th>Estatus</th>
-            <?php if ($_SESSION["rol"] === "admin" || $_SESSION["rol"] === "tecnico"): ?>
+            <?php if ($_SESSION["rol"] === "admin" || $_SESSION["rol"] === "tecnico" || $_SESSION["rol"] === "asistente"): ?>
                 <th>Técnico</th>
             <?php endif; ?>
             <?php if ($_SESSION["rol"] === "admin" || $_SESSION["rol"] === "tecnico"): ?>
@@ -76,7 +76,7 @@
 
                 </td>
 
-                <?php if ($_SESSION["rol"] === "admin" || $_SESSION["rol"] === "tecnico"): ?>
+                <?php if ($_SESSION["rol"] === "admin" || $_SESSION["rol"] === "tecnico" || $_SESSION["rol"] === "asistente"): ?>
                     <td>
                         <?php echo $t['tecnico']; ?>
                     </td>
